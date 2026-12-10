@@ -9,7 +9,7 @@ plugins {
 group = "io.github.jimisola"
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 gradlePlugin {
