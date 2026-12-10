@@ -75,6 +75,12 @@ jobs:
 
       - uses: ./.github/actions/setup-git-cliff
 
+      # The account default, so every repo groups release notes alike.
+      - name: Fetch the default cliff.toml
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY_OWNER}/.github/main/.github/cliff.toml" \
+            -o "$RUNNER_TEMP/cliff.toml"
+
       # Captured before anything creates the new tag.
       - name: Record previous tag
         id: previous
@@ -89,7 +95,7 @@ jobs:
           version-format: semver
           prerelease: ${{ inputs.prerelease }}
           force: ${{ inputs.force }}
-          cliff-config: cliff.toml
+          cliff-config: ${{ runner.temp }}/cliff.toml
 
       - uses: ./.github/actions/check-version
         with:
@@ -108,7 +114,7 @@ jobs:
       - name: Generate changelog
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: git-cliff --config cliff.toml --latest --unreleased --strip all --output NOTES.md
+        run: git-cliff --config "$RUNNER_TEMP/cliff.toml" --latest --unreleased --strip all --output NOTES.md
 
       # Handed downstream rather than regenerated at tag time: the notes that
       # were previewed are the notes that ship.
