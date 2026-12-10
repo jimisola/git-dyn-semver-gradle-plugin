@@ -38,5 +38,7 @@
       matchDepNames: ["java", "openjdk", "temurin"],
       allowedVersions: "/^25(\\.|$)/",
     },
+    // JGit 8 is compiled for Java 25; the plugin builds and runs on Java 21 (jvmToolchain).
+    { matchDepNames: ["org.eclipse.jgit:org.eclipse.jgit"], allowedVersions: "<8" },
   ],
 }
