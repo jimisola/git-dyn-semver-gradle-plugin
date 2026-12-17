@@ -9,7 +9,7 @@ plugins {
 group = "io.github.jimisola"
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 gradlePlugin {
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    implementation("org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r")
+    implementation("org.eclipse.jgit:org.eclipse.jgit:8.0.0.202612011533-r")
 
     testImplementation(gradleTestKit())
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
