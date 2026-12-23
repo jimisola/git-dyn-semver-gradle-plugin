@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    implementation("org.eclipse.jgit:org.eclipse.jgit:8.0.0.202612011533-r")
+    implementation("org.eclipse.jgit:org.eclipse.jgit:8.0.0.202612020050-r")
 
     testImplementation(gradleTestKit())
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
