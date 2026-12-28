@@ -23,6 +23,8 @@ The snapshot version format is `{next-version}-{distance}-SNAPSHOT` where `dista
 
 ## Installation
 
+Requires Java 25 or newer.
+
 Add the plugin to your `build.gradle.kts`:
 
 ```kotlin
